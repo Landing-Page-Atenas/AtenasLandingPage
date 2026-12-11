@@ -8,10 +8,14 @@ import TypologiesSection from './components/TypologiesSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import Lightbox from './components/Lightbox';
-import { COMMON_AREAS_GALLERY, INTERIORS_GALLERY } from './data/landingData';
+import { COMMON_AREAS_GALLERY, INTERIOR_CATEGORIES } from './data/landingData';
 
 export default function App() {
-  const [selectedImage, setSelectedImage] = useState(null);
+  const [selectedMedia, setSelectedMedia] = useState(null);
+  const [activeInteriorTab, setActiveInteriorTab] = useState(INTERIOR_CATEGORIES[0].id);
+
+  const currentInteriorCategory =
+    INTERIOR_CATEGORIES.find((cat) => cat.id === activeInteriorTab) || INTERIOR_CATEGORIES[0];
 
   return (
     <>
@@ -29,7 +33,7 @@ export default function App() {
           items={COMMON_AREAS_GALLERY}
           direction="right"
           ariaLabel="Galería de áreas comunes"
-          onSelectImage={setSelectedImage}
+          onSelectImage={setSelectedMedia}
         />
 
         <GalleryCarousel
@@ -37,21 +41,23 @@ export default function App() {
           label="Diseñados para ti"
           titlePrefix="Nuestros"
           titleBold="interiores"
-          items={INTERIORS_GALLERY}
+          items={currentInteriorCategory.items}
           direction="left"
           tinted
-          ariaLabel="Galería de interiores"
-          onSelectImage={setSelectedImage}
+          ariaLabel={`Galería de interiores: ${currentInteriorCategory.label}`}
+          tabs={INTERIOR_CATEGORIES}
+          activeTabId={activeInteriorTab}
+          onChangeTab={setActiveInteriorTab}
+          onSelectImage={setSelectedMedia}
         />
 
         <LocationSection />
-        <TypologiesSection />
+        <TypologiesSection onSelectMedia={setSelectedMedia} />
         <ContactSection />
       </main>
 
       <Footer />
-      <Lightbox image={selectedImage} onClose={() => setSelectedImage(null)} />
+      <Lightbox image={selectedMedia} onClose={() => setSelectedMedia(null)} />
     </>
   );
 }
-

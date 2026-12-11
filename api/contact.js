@@ -1,6 +1,6 @@
 import { validateLeadPayload } from '../shared/contactValidation.js';
 
-const DEFAULT_SPERANT_URL = 'https://api.eterniasoft.com/v3';
+const DEFAULT_SPERANT_URL = 'https://api.sperant.com/v3';
 const REQUEST_TIMEOUT_MS = 10000;
 
 function parsePositiveInt(value) {

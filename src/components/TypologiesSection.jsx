@@ -3,47 +3,100 @@ import { TYPOLOGIES } from '../data/landingData';
 import PillLink from './ui/PillLink';
 import SectionHeading from './ui/SectionHeading';
 
-export default function TypologiesSection() {
+const FLAT_TYPOLOGIES = TYPOLOGIES.filter((t) => t.group === 'flat');
+const DUPLEX_TYPOLOGIES = TYPOLOGIES.filter((t) => t.group === 'duplex');
+
+function resolveImageSrc(typology, levelId) {
+  if (typology.levels?.length) {
+    const level = typology.levels.find((l) => l.id === levelId) || typology.levels[0];
+    return level.src;
+  }
+  return typology.src;
+}
+
+export default function TypologiesSection({ onSelectMedia }) {
   const [selectedId, setSelectedId] = useState(TYPOLOGIES[0].id);
-  const [displayed, setDisplayed] = useState(TYPOLOGIES[0]);
+  const [selectedLevelId, setSelectedLevelId] = useState('n1');
+  const [displayed, setDisplayed] = useState({
+    id: TYPOLOGIES[0].id,
+    levelId: 'n1',
+    src: resolveImageSrc(TYPOLOGIES[0], 'n1'),
+    alt: TYPOLOGIES[0].alt,
+    label: TYPOLOGIES[0].label,
+  });
   const [isFading, setIsFading] = useState(false);
-  const [imageMissing, setImageMissing] = useState(false);
+
+  const activeTypology = TYPOLOGIES.find((item) => item.id === selectedId) || TYPOLOGIES[0];
 
   useEffect(() => {
-    const target = TYPOLOGIES.find((item) => item.id === selectedId) || TYPOLOGIES[0];
-    if (target.id === displayed.id) return undefined;
+    const targetSrc = resolveImageSrc(activeTypology, selectedLevelId);
+    if (displayed.src === targetSrc) return undefined;
 
     setIsFading(true);
     const timer = window.setTimeout(() => {
-      setDisplayed(target);
-      setImageMissing(false);
+      const levelSuffix = activeTypology.levels?.length
+        ? ` · ${selectedLevelId === 'n2' ? 'Nivel 2' : 'Nivel 1'}`
+        : '';
+      setDisplayed({
+        id: activeTypology.id,
+        levelId: selectedLevelId,
+        src: targetSrc,
+        alt: `${activeTypology.alt}${levelSuffix}`,
+        label: `${activeTypology.label}${levelSuffix}`,
+      });
       setIsFading(false);
-    }, 160);
+    }, 150);
 
     return () => window.clearTimeout(timer);
-  }, [selectedId, displayed.id]);
+  }, [activeTypology, selectedLevelId, displayed.src]);
 
-  const activeTypology = TYPOLOGIES.find((item) => item.id === selectedId) || TYPOLOGIES[0];
+  const handleSelectTypology = (nextId) => {
+    setSelectedId(nextId);
+    setSelectedLevelId('n1');
+  };
 
   return (
     <section
       id="tipologias"
       className="grid grid-cols-1 items-center gap-[30px] px-[7%] py-[65px] sm:grid-cols-2 sm:gap-[8%] sm:px-[max(7%,calc((100%-1120px)/2))] sm:py-[clamp(65px,8vw,110px)]"
     >
-      <div className="grid min-h-[240px] min-w-0 place-items-center bg-surface p-3 sm:min-h-[320px] sm:p-5">
-        {!imageMissing ? (
+      <div className="flex flex-col items-center gap-3">
+        <button
+          type="button"
+          onClick={() => onSelectMedia?.(displayed)}
+          aria-label={`Ampliar ${displayed.alt}`}
+          className="grid min-h-[240px] w-full min-w-0 cursor-zoom-in place-items-center border-0 bg-surface p-3 sm:min-h-[340px] sm:p-5"
+        >
           <img
             src={displayed.src}
             alt={displayed.alt}
-            onError={() => setImageMissing(true)}
             className={`max-h-[340px] w-full max-w-[540px] object-contain transition-opacity duration-200 sm:max-h-[480px] ${
               isFading ? 'opacity-0' : 'opacity-100'
             }`}
           />
-        ) : (
-          <div className="px-4 py-8 text-center text-[13px] leading-[1.7] text-muted">
-            Plano de <strong>{displayed.label}</strong> pendiente de carga en{' '}
-            <code className="text-dark">{displayed.src}</code>.
+        </button>
+
+        {activeTypology.levels?.length > 0 && (
+          <div role="tablist" aria-label="Nivel del dúplex" className="flex gap-2">
+            {activeTypology.levels.map((level) => {
+              const isActive = level.id === selectedLevelId;
+              return (
+                <button
+                  key={level.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setSelectedLevelId(level.id)}
+                  className={`cursor-pointer rounded-[30px] px-4 py-1.5 text-[10px] tracking-[1.5px] uppercase transition-colors duration-200 ${
+                    isActive
+                      ? 'border border-salmon bg-salmon text-white'
+                      : 'border border-[#cfc8c2] bg-transparent text-muted hover:border-coral hover:text-dark'
+                  }`}
+                >
+                  {level.label}
+                </button>
+              );
+            })}
           </div>
         )}
       </div>
@@ -69,19 +122,28 @@ export default function TypologiesSection() {
         <select
           id="typologySelect"
           value={selectedId}
-          onChange={(e) => setSelectedId(e.target.value)}
+          onChange={(e) => handleSelectTypology(e.target.value)}
           className="w-full border border-[#c9bdb5] bg-transparent px-4 py-[13px] text-[12px] tracking-[1px] text-dark outline-offset-3 sm:w-[min(100%,340px)]"
         >
-          {TYPOLOGIES.map((typology) => (
-            <option key={typology.id} value={typology.id}>
-              {typology.label}
-            </option>
-          ))}
+          <optgroup label="Departamentos Flat">
+            {FLAT_TYPOLOGIES.map((typology) => (
+              <option key={typology.id} value={typology.id}>
+                {typology.label}
+              </option>
+            ))}
+          </optgroup>
+          <optgroup label="Departamentos Dúplex">
+            {DUPLEX_TYPOLOGIES.map((typology) => (
+              <option key={typology.id} value={typology.id}>
+                {typology.label}
+              </option>
+            ))}
+          </optgroup>
         </select>
 
         <div>
           <PillLink href={activeTypology.brochureUrl} className="mt-[22px]">
-            Ver brochure ↗
+            Solicitar brochure
           </PillLink>
         </div>
       </div>
