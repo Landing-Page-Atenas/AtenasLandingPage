@@ -23,7 +23,7 @@ export default function AboutSection() {
 
         <div className="mt-6 flex flex-wrap gap-6 border-t border-[#ddd8d2] pt-5 sm:mt-7 sm:gap-10 sm:pt-6">
           {PROJECT_FACTS.map((fact) => (
-            <div key={fact.label} className="text-left">
+            <div key={fact.label} className="text-center">
               <strong className="block text-[24px] font-normal leading-none tracking-tight text-dark sm:text-[28px]">
                 {fact.value}
               </strong>
