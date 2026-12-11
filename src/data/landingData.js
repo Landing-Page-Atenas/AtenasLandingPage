@@ -102,44 +102,37 @@ export const INTERIOR_CATEGORIES = [
   },
 ];
 
+export const BROCHURE_URL =
+  'https://drive.google.com/file/d/1CWglsLK6vCZn3xaBnsTQwTTQaIiJYAXz/view?usp=sharing';
+
 export const TYPOLOGIES = [
   {
-    id: 'flat-disponibles',
+    id: 'tipo-08',
     group: 'flat',
-    label: 'Dpt. Flat 203 / 503 / 703 / 802 / 903 · 91 m²',
-    src: assetUrl('assets/proyecto/plantas/dpt-203-1103-fila-3.webp'),
-    alt: 'Planta comercial departamentos Flat 203, 503, 703, 802 y 903 (91 m²)',
-    brochureUrl: '#contacto',
+    label: 'Tipo 08 · 203 / 503 / 703 / 802 / 903 (91 m²)',
+    src: assetUrl('assets/203 503 703 802 903.png'),
+    alt: 'Plano Tipo 08 departamentos 203, 503, 703, 802 y 903 (91 m²)',
   },
   {
-    id: 'duplex-702',
+    id: 'tipo-09',
     group: 'duplex',
-    label: 'Dúplex 702 · 125.32 m²',
-    levels: [
-      { id: 'n1', label: 'Nivel 1', src: assetUrl('assets/proyecto/plantas/duplex1-302-702-fila-2.webp') },
-      { id: 'n2', label: 'Nivel 2', src: assetUrl('assets/proyecto/plantas/duplex2-302-702-fila-2.webp') },
-    ],
-    alt: 'Planta comercial Dúplex 702 (125.32 m²)',
-    brochureUrl: '#contacto',
+    label: 'Tipo 09 · Dúplex 702 (125.32 m²)',
+    src: assetUrl('assets/702.png'),
+    alt: 'Plano Tipo 09 Dúplex 702 primera y segunda planta (125.32 m²)',
   },
   {
-    id: 'duplex-1102',
+    id: 'tipo-11',
     group: 'duplex',
-    label: 'Dúplex 1102 · 110.71 m²',
-    levels: [
-      { id: 'n1', label: 'Nivel 1', src: assetUrl('assets/proyecto/plantas/duplex1-1102-fila-2.webp') },
-      { id: 'n2', label: 'Nivel 2', src: assetUrl('assets/proyecto/plantas/duplex2-1102-fila-2.webp') },
-    ],
-    alt: 'Planta comercial Dúplex 1102 (110.71 m²)',
-    brochureUrl: '#contacto',
+    label: 'Tipo 11 · Dúplex 1102 (110.71 m²)',
+    src: assetUrl('assets/1102.png'),
+    alt: 'Plano Tipo 11 Dúplex 1102 primera y segunda planta (110.71 m²)',
   },
   {
-    id: 'duplex-1202',
+    id: 'tipo-14',
     group: 'duplex',
-    label: 'Dúplex 1202 · 174.43 m²',
-    src: assetUrl('assets/proyecto/plantas/duplex1-1202-fila-2.webp'),
-    alt: 'Planta comercial Dúplex 1202 Nivel 1 y 2 (174.43 m²)',
-    brochureUrl: '#contacto',
+    label: 'Tipo 14 · Dúplex 1202 (174.43 m²)',
+    src: assetUrl('assets/1202.png'),
+    alt: 'Plano Tipo 14 Dúplex 1202 primera y segunda planta (174.43 m²)',
   },
 ];
 
