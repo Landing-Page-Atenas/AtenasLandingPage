@@ -38,45 +38,6 @@
   }
 }
 
-@keyframes marquee-right {
-  from {
-    transform: translateX(-50%);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-
-@keyframes marquee-left {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.carousel-track-animate-right {
-  animation: marquee-right 100s linear infinite;
-}
-
-.carousel-track-animate-left {
-  animation: marquee-left 100s linear infinite;
-}
-
-@media (max-width: 640px) {
-  .carousel-track-animate-right,
-  .carousel-track-animate-left {
-    animation-duration: 75s;
-  }
-}
-
-.carousel-wrap:hover .carousel-marquee,
-.carousel-wrap:focus-within .carousel-marquee,
-.carousel-wrap.is-paused .carousel-marquee {
-  animation-play-state: paused;
-}
-
 @keyframes pin-fade {
   from {
     opacity: 0;
@@ -94,12 +55,7 @@
   html {
     scroll-behavior: auto;
   }
-  .carousel-marquee {
-    animation: none !important;
-    transform: none !important;
-  }
   .map-pin-enter {
     animation: none !important;
   }
 }
-
