@@ -10,8 +10,8 @@ export const NAV_LINKS = [
 
 export const PROJECT_FACTS = [
   { value: '12', label: 'PISOS' },
-  { value: '48', label: 'DEPARTAMENTOS' },
-  { value: '2–3', label: 'DORMITORIOS' },
+  { value: '39', label: 'DEPARTAMENTOS' },
+  { value: '3–4', label: 'DORMITORIOS' },
 ];
 
 export const COMMON_AREAS_GALLERY = [
