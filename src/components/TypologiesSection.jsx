@@ -34,7 +34,7 @@ export default function TypologiesSection({ onSelectMedia }) {
         type="button"
         onClick={() => onSelectMedia?.(displayed)}
         aria-label={`Ampliar ${displayed.alt}`}
-        className="grid min-h-[240px] w-full min-w-0 cursor-zoom-in place-items-center border-0 bg-surface p-2 sm:min-h-[340px] sm:p-4"
+        className="grid w-full min-w-0 cursor-zoom-in place-items-center border-0 bg-transparent p-0"
       >
         <img
           src={displayed.src}
