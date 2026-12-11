@@ -66,7 +66,7 @@ export const INTERIOR_CATEGORIES = [
   },
   {
     id: 'duplex',
-    label: 'Dúplex 904',
+    label: 'Dúplex doble altura',
     items: [
       { src: assetUrl('assets/proyecto/interiores/duplex-sala-doble-altura-01.webp'), alt: 'Sala doble altura Dúplex', caption: 'Sala doble altura' },
       { src: assetUrl('assets/proyecto/interiores/duplex-sala-doble-altura-02.webp'), alt: 'Sala social Dúplex', caption: 'Sala social' },
