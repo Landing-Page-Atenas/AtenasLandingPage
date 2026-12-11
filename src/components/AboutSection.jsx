@@ -20,11 +20,11 @@ export default function AboutSection() {
           vivir. Arquitectura contemporánea, espacios funcionales y una ubicación privilegiada frente
           a un entorno natural.
         </p>
-        <div className="mt-[25px] flex flex-wrap gap-3">
+        <div className="mt-[25px] flex flex-wrap gap-5 sm:gap-8">
           {PROJECT_FACTS.map((fact) => (
             <div
               key={fact.label}
-              className="min-w-[100px] flex-1 bg-fact px-2 py-3 text-center min-[381px]:flex-none min-[381px]:px-5 min-[381px]:py-[15px]"
+              className="min-w-[85px] flex-1 py-2 text-center min-[381px]:flex-none"
             >
               <strong className="block text-[18px] font-normal">{fact.value}</strong>
               <small className="mt-[5px] block text-[9px] tracking-[1px] text-muted">
