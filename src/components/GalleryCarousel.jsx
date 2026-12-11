@@ -78,7 +78,11 @@ export default function GalleryCarousel({
   return (
     <section
       id={id}
-      className={`overflow-hidden py-[60px] sm:py-[70px] sm:pb-[75px] ${tinted ? 'bg-sand' : ''}`}
+      className={`overflow-hidden ${
+        tinted
+          ? 'bg-sand py-[52px] sm:py-[60px] sm:pb-[65px]'
+          : 'pt-[28px] pb-[48px] sm:pt-[34px] sm:pb-[56px]'
+      }`}
     >
       <div className="mx-auto mb-7 flex max-w-[1120px] flex-col gap-5 px-[7%] sm:mb-[38px] sm:flex-row sm:items-end sm:justify-between sm:px-[8%]">
         <SectionHeading

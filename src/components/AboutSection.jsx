@@ -5,29 +5,29 @@ export default function AboutSection() {
   return (
     <section
       id="proyecto"
-      className="grid min-h-[350px] grid-cols-1 items-center gap-[35px] px-[7%] py-[65px] sm:grid-cols-[1.3fr_0.7fr] sm:gap-[6%] sm:px-[max(7%,calc((100%-1120px)/2))] sm:py-[clamp(65px,8vw,110px)] lg:gap-[10%]"
+      className="grid grid-cols-1 items-start gap-[35px] px-[7%] pt-[48px] pb-[32px] sm:grid-cols-[1.35fr_0.65fr] sm:gap-[6%] sm:px-[max(7%,calc((100%-1120px)/2))] sm:pt-[56px] sm:pb-[36px] lg:gap-[8%]"
     >
-      <div>
-        <a className="mb-6 inline-flex items-center" href="#" aria-label="Atenas, inicio">
+      <div className="sm:pt-2">
+        <a className="mb-5 inline-flex items-center" href="#" aria-label="Atenas, inicio">
           <img
             src={assetUrl('assets/atenaslogo color.png')}
             alt="Atenas"
             className="max-h-[34px] w-[112px] object-contain object-left sm:max-h-[42px] sm:w-[clamp(105px,12vw,155px)]"
           />
         </a>
-        <p className="max-w-[540px] text-[13px] leading-[2] text-muted">
+        <p className="max-w-[540px] text-[13px] leading-[1.95] text-muted sm:text-[14px]">
           Un proyecto pensado para quienes buscan equilibrio, tranquilidad y una nueva forma de
           vivir. Arquitectura contemporánea, espacios funcionales y una ubicación privilegiada frente
           a un entorno natural.
         </p>
-        <div className="mt-[25px] flex flex-wrap gap-5 sm:gap-8">
+
+        <div className="mt-8 flex flex-wrap gap-7 border-t border-[#ddd8d2] pt-6 sm:mt-10 sm:gap-12 sm:pt-7">
           {PROJECT_FACTS.map((fact) => (
-            <div
-              key={fact.label}
-              className="min-w-[85px] flex-1 py-2 text-center min-[381px]:flex-none"
-            >
-              <strong className="block text-[18px] font-normal">{fact.value}</strong>
-              <small className="mt-[5px] block text-[9px] tracking-[1px] text-muted">
+            <div key={fact.label} className="text-left">
+              <strong className="block text-[34px] font-light leading-none tracking-tight text-dark sm:text-[44px]">
+                {fact.value}
+              </strong>
+              <small className="mt-2 block text-[10.5px] font-medium tracking-[2px] text-salmon sm:text-[11.5px]">
                 {fact.label}
               </small>
             </div>
@@ -38,7 +38,7 @@ export default function AboutSection() {
       <img
         src={assetUrl('assets/Layer 5.png')}
         alt="Plano del edificio Atenas"
-        className="w-full max-w-[170px] justify-self-center object-contain opacity-80 sm:max-w-[220px]"
+        className="w-full max-w-[170px] justify-self-center object-contain opacity-80 sm:max-w-[215px]"
       />
     </section>
   );
