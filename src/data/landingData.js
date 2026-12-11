@@ -104,125 +104,41 @@ export const INTERIOR_CATEGORIES = [
 
 export const TYPOLOGIES = [
   {
-    id: 'flat-201-1001',
+    id: 'flat-disponibles',
     group: 'flat',
-    label: 'Dpt. 201 al 1001 · Fila 1',
-    src: assetUrl('assets/proyecto/plantas/dpt-201-1001-fila-1.webp'),
-    alt: 'Planta comercial departamento 201 al 1001 Fila 1',
-    brochureUrl: '#contacto',
-  },
-  {
-    id: 'flat-1101',
-    group: 'flat',
-    label: 'Dpt. 1101 · Fila 1',
-    src: assetUrl('assets/proyecto/plantas/dpt-1101-fila-1.webp'),
-    alt: 'Planta comercial departamento 1101 Fila 1',
-    brochureUrl: '#contacto',
-  },
-  {
-    id: 'flat-202-902',
-    group: 'flat',
-    label: 'Dpt. 202 / 502 / 602 / 902 · Fila 2',
-    src: assetUrl('assets/proyecto/plantas/dpt-202-502-602-902-fila-2.webp'),
-    alt: 'Planta comercial departamentos 202, 502, 602 y 902 Fila 2',
-    brochureUrl: '#contacto',
-  },
-  {
-    id: 'flat-1002',
-    group: 'flat',
-    label: 'Dpt. 1002 · Fila 2',
-    src: assetUrl('assets/proyecto/plantas/dpt-1002-fila-2.webp'),
-    alt: 'Planta comercial departamento 1002 Fila 2',
-    brochureUrl: '#contacto',
-  },
-  {
-    id: 'flat-203-1103',
-    group: 'flat',
-    label: 'Dpt. 203 al 1103 · Fila 3',
+    label: 'Dpt. Flat 203 / 503 / 703 / 802 / 903 · 91 m²',
     src: assetUrl('assets/proyecto/plantas/dpt-203-1103-fila-3.webp'),
-    alt: 'Planta comercial departamentos 203 al 1103 Fila 3',
+    alt: 'Planta comercial departamentos Flat 203, 503, 703, 802 y 903 (91 m²)',
     brochureUrl: '#contacto',
   },
   {
-    id: 'flat-204-804',
-    group: 'flat',
-    label: 'Dpt. 204 / 404 / 604 / 804 · Fila 4',
-    src: assetUrl('assets/proyecto/plantas/dpt-204-404-604-804-fila-4.webp'),
-    alt: 'Planta comercial departamentos 204, 404, 604 y 804 Fila 4',
-    brochureUrl: '#contacto',
-  },
-  {
-    id: 'flat-304-704',
-    group: 'flat',
-    label: 'Dpt. 304 / 504 / 704 · Fila 4',
-    src: assetUrl('assets/proyecto/plantas/dpt-304-504-704-fila-4.webp'),
-    alt: 'Planta comercial departamentos 304, 504 y 704 Fila 4',
-    brochureUrl: '#contacto',
-  },
-  {
-    id: 'duplex-302-702',
+    id: 'duplex-702',
     group: 'duplex',
-    label: 'Dúplex 302 – 702 · Fila 2',
+    label: 'Dúplex 702 · 125.32 m²',
     levels: [
       { id: 'n1', label: 'Nivel 1', src: assetUrl('assets/proyecto/plantas/duplex1-302-702-fila-2.webp') },
       { id: 'n2', label: 'Nivel 2', src: assetUrl('assets/proyecto/plantas/duplex2-302-702-fila-2.webp') },
     ],
-    alt: 'Planta comercial Dúplex 302 – 702 Fila 2',
-    brochureUrl: '#contacto',
-  },
-  {
-    id: 'duplex-904',
-    group: 'duplex',
-    label: 'Dúplex 904 · Fila 4',
-    levels: [
-      { id: 'n1', label: 'Nivel 1', src: assetUrl('assets/proyecto/plantas/duplex1-904-fila-4.webp') },
-      { id: 'n2', label: 'Nivel 2', src: assetUrl('assets/proyecto/plantas/duplex2-904-fila-4.webp') },
-    ],
-    alt: 'Planta comercial Dúplex 904 Fila 4',
+    alt: 'Planta comercial Dúplex 702 (125.32 m²)',
     brochureUrl: '#contacto',
   },
   {
     id: 'duplex-1102',
     group: 'duplex',
-    label: 'Dúplex 1102 · Fila 2',
+    label: 'Dúplex 1102 · 110.71 m²',
     levels: [
       { id: 'n1', label: 'Nivel 1', src: assetUrl('assets/proyecto/plantas/duplex1-1102-fila-2.webp') },
       { id: 'n2', label: 'Nivel 2', src: assetUrl('assets/proyecto/plantas/duplex2-1102-fila-2.webp') },
     ],
-    alt: 'Planta comercial Dúplex 1102 Fila 2',
+    alt: 'Planta comercial Dúplex 1102 (110.71 m²)',
     brochureUrl: '#contacto',
   },
   {
-    id: 'duplex-1104',
+    id: 'duplex-1202',
     group: 'duplex',
-    label: 'Dúplex 1104 · Fila 4',
-    levels: [
-      { id: 'n1', label: 'Nivel 1', src: assetUrl('assets/proyecto/plantas/duplex1-1104-fila-4.webp') },
-      { id: 'n2', label: 'Nivel 2', src: assetUrl('assets/proyecto/plantas/duplex2-1104-fila-4.webp') },
-    ],
-    alt: 'Planta comercial Dúplex 1104 Fila 4',
-    brochureUrl: '#contacto',
-  },
-  {
-    id: 'duplex-1201',
-    group: 'duplex',
-    label: 'Dúplex 1201 · Fila 1',
-    levels: [
-      { id: 'n1', label: 'Nivel 1', src: assetUrl('assets/proyecto/plantas/duplex1-1201-fila-1.webp') },
-      { id: 'n2', label: 'Nivel 2', src: assetUrl('assets/proyecto/plantas/duplex2-1201-fila-1.webp') },
-    ],
-    alt: 'Planta comercial Dúplex 1201 Fila 1',
-    brochureUrl: '#contacto',
-  },
-  {
-    id: 'duplex-1203',
-    group: 'duplex',
-    label: 'Dúplex 1203 · Fila 3',
-    levels: [
-      { id: 'n1', label: 'Nivel 1', src: assetUrl('assets/proyecto/plantas/duplex1-1203-fila-3.webp') },
-      { id: 'n2', label: 'Nivel 2', src: assetUrl('assets/proyecto/plantas/duplex2-1203-fila-3.webp') },
-    ],
-    alt: 'Planta comercial Dúplex 1203 Fila 3',
+    label: 'Dúplex 1202 · 174.43 m²',
+    src: assetUrl('assets/proyecto/plantas/duplex1-1202-fila-2.webp'),
+    alt: 'Planta comercial Dúplex 1202 Nivel 1 y 2 (174.43 m²)',
     brochureUrl: '#contacto',
   },
 ];
@@ -446,26 +362,38 @@ export const CONTACT_FIELDS = [
 ];
 
 export const LEGAL_LINKS = [
-  { href: 'URL-POLITICAS-DE-PRIVACIDAD', label: 'Políticas de privacidad' },
-  { href: 'URL-TERMINOS-Y-CONDICIONES', label: 'Términos y condiciones' },
+  {
+    href: 'https://admin.atlantisinmobiliaria.com/wp-content/uploads/2026/04/atlantis-politicas-de-privacidad.pdf',
+    label: 'Políticas de privacidad',
+  },
+  {
+    href: 'https://admin.atlantisinmobiliaria.com/wp-content/uploads/2026/04/atlantis-terminos-y-condiciones.pdf',
+    label: 'Términos y condiciones',
+  },
 ];
+
+export const ATLANTIS_BRAND = {
+  websiteUrl: 'https://atlantisinmobiliaria.com/',
+  logoSrc: assetUrl('assets/logoatlantis.png'),
+  logoAlt: 'Atlantis Inmobiliaria',
+};
 
 export const SOCIAL_LINKS = [
   {
     name: 'Instagram',
-    href: 'URL-INSTAGRAM',
+    href: 'https://www.instagram.com/atlantisinmobiliariasac/',
     iconPath:
       'M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6zM17.5 5.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z',
   },
   {
     name: 'Facebook',
-    href: 'URL-FACEBOOK',
+    href: 'https://www.facebook.com/atlantisinmobiliariasac?locale=es_LA',
     iconPath:
       'M13.5 22v-8.8h3l.45-3.45H13.5V7.55c0-1 .28-1.68 1.72-1.68h1.84V2.78A24 24 0 0 0 14.38 2c-2.66 0-4.48 1.63-4.48 4.62v2.58H6.9v3.45h3V22h3.6z',
   },
   {
     name: 'LinkedIn',
-    href: 'URL-LINKEDIN',
+    href: 'https://www.linkedin.com/company/atlantis-inmobiliaria/posts/?feedView=all',
     iconPath:
       'M5.2 3a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zM3.3 9h3.8v12H3.3zM9.4 9H13v1.65h.05A3.95 3.95 0 0 1 16.6 8.7c3.85 0 4.55 2.53 4.55 5.82V21h-3.8v-5.75c0-1.37-.03-3.13-1.9-3.13-1.9 0-2.2 1.48-2.2 3.03V21H9.4z',
   },

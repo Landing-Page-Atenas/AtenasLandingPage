@@ -1,13 +1,18 @@
-import { LEGAL_LINKS, SOCIAL_LINKS } from '../data/landingData';
-import { assetUrl } from '../utils/assetUrl';
+import { ATLANTIS_BRAND, LEGAL_LINKS, SOCIAL_LINKS } from '../data/landingData';
 
 export default function Footer() {
   return (
     <footer className="grid grid-cols-1 items-center justify-items-center gap-[18px] bg-footer px-[7%] py-7 text-center text-[10px] tracking-[1px] text-white sm:grid-cols-[1fr_auto] sm:justify-items-stretch sm:gap-7 sm:text-left lg:grid-cols-[auto_1fr_auto]">
-      <a className="inline-flex items-center" href="#" aria-label="Atenas, inicio">
+      <a
+        className="inline-flex items-center"
+        href={ATLANTIS_BRAND.websiteUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Atlantis Inmobiliaria, sitio oficial"
+      >
         <img
-          src={assetUrl('assets/atenaslogo.png')}
-          alt="Atenas"
+          src={ATLANTIS_BRAND.logoSrc}
+          alt={ATLANTIS_BRAND.logoAlt}
           className="max-h-[40px] w-[clamp(105px,11vw,145px)] object-contain"
         />
       </a>
@@ -19,6 +24,8 @@ export default function Footer() {
             <a
               key={link.label}
               href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
               className="opacity-75 transition-opacity hover:opacity-100"
             >
               {link.label}
