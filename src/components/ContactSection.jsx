@@ -43,7 +43,7 @@ export default function ContactSection() {
     >
       <div>
         <h2 className="text-[clamp(23px,2.5vw,32px)] font-light leading-[1.5] tracking-[5px]">
-          ¿QUIERES SABER MÁS?
+          COTIZA TU PRÓXIMO DEPARTAMENTO
         </h2>
         <p className="mt-[15px] text-[12px] leading-[2] opacity-90">
           Déjanos tus datos y nuestro equipo se pondrá en contacto contigo.

@@ -44,18 +44,18 @@ export default function LocationSection() {
   };
 
   return (
-    <section id="ubicacion" className="pt-[55px] pb-0 text-center sm:pt-[70px]">
+    <section id="ubicacion" className="pt-[46px] pb-0 text-center sm:pt-[56px]">
       <SectionHeading
         eyebrow="Una ubicación privilegiada"
         titlePrefix="Vive más"
         titleBold="cerca de todo"
-        className="mb-6 px-[7%]"
+        className="mb-5 px-[7%]"
       />
 
       <div
         role="tablist"
         aria-label="Puntos de interés cercanos"
-        className="mx-auto mb-7 flex max-w-[1120px] flex-wrap items-center justify-center gap-2 px-[5%] sm:gap-3"
+        className="mx-auto mb-6 flex max-w-[1120px] flex-wrap items-center justify-center gap-2 px-[5%] sm:gap-3"
       >
         {LOCATION_CATEGORIES.map((category) => {
           const isActive = category.id === activeCategoryId;
@@ -79,68 +79,70 @@ export default function LocationSection() {
         })}
       </div>
 
-      <div className="relative w-full bg-cream leading-none">
-        <PillLink
-          href={LOCATION_INFO.mapsUrl}
-          className="absolute top-3 right-[5%] z-30 px-[18px] py-[11px] text-[9px] shadow-[0_5px_20px_rgba(0,0,0,0.13)] sm:top-[22px] sm:right-[6%] sm:px-7 sm:py-[13px] sm:text-[11px]"
-        >
-          Ver ubicación ↗
-        </PillLink>
+      <div className="mx-auto w-full max-w-[960px] px-[4%] sm:px-[7%]">
+        <div className="relative w-full bg-cream leading-none">
+          <PillLink
+            href={LOCATION_INFO.mapsUrl}
+            className="absolute top-3 right-3 z-30 px-[16px] py-[10px] text-[9px] shadow-[0_5px_20px_rgba(0,0,0,0.13)] sm:top-[18px] sm:right-[18px] sm:px-6 sm:py-[11px] sm:text-[10.5px]"
+          >
+            Ver ubicación ↗
+          </PillLink>
 
-        {!imageError ? (
-          <div className="relative w-full">
-            <img
-              src={LOCATION_INFO.mapImageSrc}
-              alt={LOCATION_INFO.mapImageAlt}
-              onError={() => setImageError(true)}
-              className="mx-auto block h-auto w-full object-contain select-none"
-            />
+          {!imageError ? (
+            <div className="relative w-full">
+              <img
+                src={LOCATION_INFO.mapImageSrc}
+                alt={LOCATION_INFO.mapImageAlt}
+                onError={() => setImageError(true)}
+                className="mx-auto block h-auto w-full object-contain select-none"
+              />
 
-            {activeCategory && (
-              <div
-                aria-label={`Marcadores de ${activeCategory.label}`}
-                className="pointer-events-none absolute inset-0 z-20"
-              >
-                {activeCategory.places.map((place, index) => {
-                  const isBottomLabel = place.labelPosition === 'bottom';
-                  return (
-                    <a
-                      key={place.id}
-                      href={buildPlaceMapsUrl(place.mapsQuery)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{
-                        left: `${place.xPct}%`,
-                        top: `${place.yPct}%`,
-                        animationDelay: `${index * 40}ms`,
-                      }}
-                      aria-label={`Abrir ${place.name} en Google Maps`}
-                      title={`${place.name} — Abrir en Google Maps`}
-                      className="map-pin-enter group pointer-events-auto absolute z-10 -translate-x-1/2 -translate-y-1/2 hover:z-30 focus-visible:z-30"
-                    >
-                      <span
-                        className={`pointer-events-none absolute left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-full bg-white/95 px-2.5 py-1 text-[9.5px] font-medium tracking-[0.7px] text-dark shadow-[0_3px_12px_rgba(37,37,34,0.18)] transition-colors duration-150 group-hover:block group-hover:bg-dark group-hover:text-white group-focus-visible:block sm:block sm:text-[10.5px] ${
-                          isBottomLabel ? 'top-full mt-1.5' : 'bottom-full mb-1.5'
-                        }`}
+              {activeCategory && (
+                <div
+                  aria-label={`Marcadores de ${activeCategory.label}`}
+                  className="pointer-events-none absolute inset-0 z-20"
+                >
+                  {activeCategory.places.map((place, index) => {
+                    const isBottomLabel = place.labelPosition === 'bottom';
+                    return (
+                      <a
+                        key={place.id}
+                        href={buildPlaceMapsUrl(place.mapsQuery)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{
+                          left: `${place.xPct}%`,
+                          top: `${place.yPct}%`,
+                          animationDelay: `${index * 40}ms`,
+                        }}
+                        aria-label={`Abrir ${place.name} en Google Maps`}
+                        title={`${place.name} — Abrir en Google Maps`}
+                        className="map-pin-enter group pointer-events-auto absolute z-10 -translate-x-1/2 -translate-y-1/2 hover:z-30 focus-visible:z-30"
                       >
-                        {place.name} ↗
-                      </span>
+                        <span
+                          className={`pointer-events-none absolute left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-full bg-white/95 px-2.5 py-1 text-[9.5px] font-medium tracking-[0.7px] text-dark shadow-[0_3px_12px_rgba(37,37,34,0.18)] transition-colors duration-150 group-hover:block group-hover:bg-dark group-hover:text-white group-focus-visible:block sm:block sm:text-[10px] ${
+                            isBottomLabel ? 'top-full mt-1.5' : 'bottom-full mb-1.5'
+                          }`}
+                        >
+                          {place.name} ↗
+                        </span>
 
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-coral text-white shadow-[0_3px_10px_rgba(0,0,0,0.28)] transition-colors duration-150 group-hover:bg-dark group-focus-visible:bg-dark sm:h-7 sm:w-7">
-                        <CategoryIcon categoryId={activeCategory.id} className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-                      </span>
-                    </a>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-        ) : (
-          <p className="bg-dark px-5 py-10 text-[14px] leading-[1.6] text-cream">
-            No se encontró <strong>public/assets/mapa-atenas.png</strong>. Verifica que el archivo
-            tenga exactamente ese nombre y extensión dentro de la carpeta <strong>public/assets</strong>.
-          </p>
-        )}
+                        <span className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-coral text-white shadow-[0_3px_10px_rgba(0,0,0,0.28)] transition-colors duration-150 group-hover:bg-dark group-focus-visible:bg-dark sm:h-6.5 sm:w-6.5">
+                          <CategoryIcon categoryId={activeCategory.id} className="h-3 w-3" />
+                        </span>
+                      </a>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          ) : (
+            <p className="bg-dark px-5 py-10 text-[14px] leading-[1.6] text-cream">
+              No se encontró <strong>public/assets/mapa-atenas.png</strong>. Verifica que el archivo
+              tenga exactamente ese nombre y extensión dentro de la carpeta <strong>public/assets</strong>.
+            </p>
+          )}
+        </div>
       </div>
     </section>
   );

@@ -28,7 +28,7 @@ export default function TypologiesSection({ onSelectMedia }) {
   return (
     <section
       id="tipologias"
-      className="grid grid-cols-1 items-center gap-[30px] px-[7%] py-[65px] sm:grid-cols-[1.2fr_0.8fr] sm:gap-[6%] sm:px-[max(7%,calc((100%-1120px)/2))] sm:py-[clamp(65px,8vw,110px)]"
+      className="grid grid-cols-1 items-center gap-[30px] px-[7%] pt-[46px] pb-[34px] sm:grid-cols-[1.2fr_0.8fr] sm:gap-[6%] sm:px-[max(7%,calc((100%-1120px)/2))] sm:pt-[52px] sm:pb-[38px]"
     >
       <button
         type="button"
