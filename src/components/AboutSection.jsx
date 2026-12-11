@@ -21,13 +21,13 @@ export default function AboutSection() {
           a un entorno natural.
         </p>
 
-        <div className="mt-8 flex flex-wrap gap-7 border-t border-[#ddd8d2] pt-6 sm:mt-10 sm:gap-12 sm:pt-7">
+        <div className="mt-6 flex flex-wrap gap-6 border-t border-[#ddd8d2] pt-5 sm:mt-7 sm:gap-10 sm:pt-6">
           {PROJECT_FACTS.map((fact) => (
             <div key={fact.label} className="text-left">
-              <strong className="block text-[34px] font-light leading-none tracking-tight text-dark sm:text-[44px]">
+              <strong className="block text-[24px] font-normal leading-none tracking-tight text-dark sm:text-[28px]">
                 {fact.value}
               </strong>
-              <small className="mt-2 block text-[10.5px] font-medium tracking-[2px] text-salmon sm:text-[11.5px]">
+              <small className="mt-1.5 block text-[9.5px] font-medium tracking-[1.8px] text-salmon sm:text-[10px]">
                 {fact.label}
               </small>
             </div>

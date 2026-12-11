@@ -79,11 +79,11 @@ export default function LocationSection() {
         })}
       </div>
 
-      <div className="mx-auto w-full max-w-[960px] px-[4%] sm:px-[7%]">
+      <div className="mx-auto w-full max-w-[1200px] px-[3%] sm:px-[4%]">
         <div className="relative w-full bg-cream leading-none">
           <PillLink
             href={LOCATION_INFO.mapsUrl}
-            className="absolute top-3 right-3 z-30 px-[16px] py-[10px] text-[9px] shadow-[0_5px_20px_rgba(0,0,0,0.13)] sm:top-[18px] sm:right-[18px] sm:px-6 sm:py-[11px] sm:text-[10.5px]"
+            className="absolute top-3 right-3 z-30 px-[16px] py-[10px] text-[9px] shadow-[0_5px_20px_rgba(0,0,0,0.13)] sm:top-[20px] sm:right-[24px] sm:px-7 sm:py-[12px] sm:text-[10.5px]"
           >
             Ver ubicación ↗
           </PillLink>
