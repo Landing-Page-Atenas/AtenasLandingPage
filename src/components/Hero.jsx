@@ -15,7 +15,7 @@ export default function Hero() {
           parque privado
         </h1>
         <p className="mt-4 text-[9px] tracking-[2.5px] uppercase sm:mt-5 sm:text-[11px] sm:tracking-[4px]">
-          Un espacio para vivir mejor
+          Jr. República del Líbano 161, Surco
         </p>
       </div>
     </section>
